@@ -1,0 +1,20 @@
+{
+  "name": "thebubbleandbeyond",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "generate:csv": "node scripts/generate-csv.mjs",
+    "generate:seo": "node scripts/generate-seo.mjs",
+    "build": "npm run generate:csv && vite build && npm run generate:seo",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "latest",
+    "vite": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "react-native-web": "latest"
+  },
+  "devDependencies": {}
+}

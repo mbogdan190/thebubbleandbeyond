@@ -1,0 +1,17 @@
+{
+  "name": "The Bubble and Beyond",
+  "short_name": "Bubble & Beyond",
+  "description": "Weekly specials, happy hours, and recurring events.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f6ef",
+  "theme_color": "#153e32",
+  "icons": [
+    {
+      "src": "./images/bubble-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

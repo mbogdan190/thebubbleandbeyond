@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512" ><defs>
+<radialGradient id="glass" cx="46%" cy="48%" r="54%">
+<stop stop-color="#153e32"/><stop offset=".74" stop-color="#215441"/><stop offset=".92" stop-color="#40765e"/><stop offset="1" stop-color="#a7c9ae"/>
+</radialGradient>
+<linearGradient id="rim" x2=".7" y2="1"><stop stop-color="#ffffff"/><stop offset=".55" stop-color="#95c5b1"/><stop offset="1" stop-color="#efd9a1"/></linearGradient>
+</defs>
+<circle cx="256" cy="256" r="247" fill="url(#glass)" stroke="url(#rim)" stroke-width="6"/>
+<path d="M69 150 Q104 56 230 34 Q128 66 69 150" fill="#fff" opacity=".8"/>
+<path d="M335 469 Q433 424 460 340" fill="none" stroke="#ffedc0" stroke-width="6" stroke-linecap="round" opacity=".7"/>
+<g text-anchor="middle" fill="#fffdf2" font-family="Georgia, serif">
+<text x="256" y="239" font-size="76" letter-spacing="-2">The Bubble</text>
+<text x="256" y="325" font-size="76" letter-spacing="-2">and Beyond</text>
+
+</g></svg>

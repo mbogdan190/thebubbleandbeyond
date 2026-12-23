@@ -1,0 +1,20 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+* { box-sizing: border-box; }
+html, body, #root { margin: 0; min-height: 100%; }
+body { background: #f4f6ef; overscroll-behavior-x: none; }
+button { font: inherit; }
+[data-fade-page="true"] { animation: page-fade-in 480ms ease-out both; }
+@keyframes page-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-fade-page="true"] { animation: none; }
+}
+@media (max-width: 740px) {
+  [data-testid="unused"] { display: none; }
+  body { overflow-x: hidden; }
+}
+
+[data-landscape="course"] { background: #eaf0e5 url("/images/course.svg") center bottom / 100% 100% no-repeat; }
