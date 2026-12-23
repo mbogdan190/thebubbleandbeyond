@@ -1,7 +1,7 @@
 {
   "name": "The Bubble and Beyond",
   "short_name": "Bubble & Beyond",
-  "description": "Weekly specials, happy hours, and recurring events.",
+  "description": "Activities, music, markets, and food specials.",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#f4f6ef",

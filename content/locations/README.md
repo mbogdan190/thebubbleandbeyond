@@ -4,4 +4,4 @@ Each venue has one Markdown file in this directory. Edit a venue's file to chang
 
 Keep the headings and table columns unchanged so `npm run generate:csv` can read them. Each table row becomes one row in `public/deals.csv`.
 
-Valid days are Monday through Sunday. Valid types are `special`, `happy hour`, and `event`.
+Valid days are Monday through Sunday. Valid types are `activity`, `special`, `happy hour`, and `event`.

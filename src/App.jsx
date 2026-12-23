@@ -8,7 +8,6 @@ const LAST_UPDATED = new Intl.DateTimeFormat('en-US', {
   year: 'numeric',
   timeZone: 'America/New_York',
 }).format(new Date(__BUILD_TIME__));
-const PREVIEW = import.meta.env.VITE_DEMO_DATA !== 'false';
 const SHOW_CONSTRUCTION_NOTICE = false;
 
 const base = import.meta.env.BASE_URL;
@@ -63,7 +62,7 @@ function GlobeIcon({ compact }) {
 
 function getMapsUrl(item) {
   if (item.mapurl) return item.mapurl;
-  const area = 'The Villages, FL';
+  const area = /Leesburg|Eustis|Mount Dora|Central Florida Zoo|Marion Market|Bountiful Farms|Orange Blossom Opry|Ski Beach/.test(item.location) ? 'Florida' : 'The Villages, FL';
   const query = [item.location, area].join(', ');
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 }
@@ -119,7 +118,7 @@ function DealSection({ title, eyebrow, deals, accent, compact, onLocation, locat
                 >
                   <GlobeIcon compact={compact} />
                 </Pressable> : null}
-                {!PREVIEW && <Pressable
+                {item.location !== 'Venue to confirm' && <Pressable
                   accessibilityRole="link"
                   accessibilityLabel={`Open ${item.location} in Google Maps`}
                   style={[styles.mapLink, compact && styles.compactDealAction]}
@@ -156,7 +155,7 @@ function DealSection({ title, eyebrow, deals, accent, compact, onLocation, locat
 function LocationPage({ location, deals, compact, onToday, todayHref }) {
   const locationDeals = deals.filter((item) => item.location === location.name);
   const details = { ...location, ...(locationDeals[0] || {}) };
-  const typeLabel = { special: 'SPECIAL', 'happy hour': 'HAPPY HOUR', event: 'EVENT' };
+  const typeLabel = { activity: 'ACTIVITY', special: 'SPECIAL', 'happy hour': 'HAPPY HOUR', event: 'EVENT' };
 
   return (
     <ScrollView key={location.slug} dataSet={{ fadePage: 'true' }} style={styles.scroll} contentContainerStyle={[styles.locationContent, compact && styles.compactLocationContent]}>
@@ -183,9 +182,9 @@ function LocationPage({ location, deals, compact, onToday, todayHref }) {
 
       <View style={[styles.locationListingsCard, compact && styles.compactLocationListingsCard]}>
         <Text style={styles.locationListingsKicker}>THE WEEK</Text>
-        <Text accessibilityRole="header" aria-level="2" style={styles.locationListingsTitle}>RECURRING DEALS & EVENTS</Text>
+        <Text accessibilityRole="header" aria-level="2" style={styles.locationListingsTitle}>ACTIVITIES & EVENTS</Text>
         {locationDeals.length ? locationDeals.map((item, index) => (
-          <View key={`${item.day}-${item.type}-${item.deal}`} style={[styles.locationListing, index > 0 && styles.locationListingBorder]}>
+          <View key={`${item.day}-${item.type}-${item.deal}-${item.time}`} style={[styles.locationListing, index > 0 && styles.locationListingBorder]}>
             <View style={styles.locationListingTop}>
               <Text style={styles.locationDay}>{item.day.toUpperCase()}</Text>
               <View style={styles.locationListingMeta}>
@@ -330,8 +329,8 @@ export default function App() {
 
   const day = DAYS[dayIndex];
   const dayDeals = deals.filter((item) => item.day === day);
-  const specials = dayDeals.filter((item) => item.type === 'special');
-  const happyHours = dayDeals.filter((item) => item.type === 'happy hour');
+  const activities = dayDeals.filter((item) => item.type === 'activity');
+  const food = dayDeals.filter((item) => ['special', 'happy hour'].includes(item.type));
   const recurringEvents = dayDeals.filter((item) => item.type === 'event');
   const selectedLocation = locationDetails.find((item) => item.slug === locationSlug) || {
     name: (locationSlug || 'location').split('-').map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join(' '),
@@ -380,15 +379,15 @@ export default function App() {
     const selectedLocation = locationDetails.find((item) => item.slug === locationSlug);
     const pageName = page === 'about' ? 'About' : page === 'contact' ? 'Contact' : selectedLocation?.name || 'Location';
     const pageTitle = page === 'days'
-      ? `${day} Happy Hours & Weekly Specials | The Bubble and Beyond`
+      ? `${day} Activities & Events | The Bubble and Beyond`
       : `${pageName} | The Bubble and Beyond`;
     const description = page === 'days'
-      ? `Find ${day} happy hours, restaurant specials, trivia, and recurring events in The Villages, Florida.`
+      ? `Find ${day} activities, live music, markets, and food specials in The Villages, Florida.`
       : page === 'about'
-        ? 'About The Bubble and Beyond, a guide to dependable weekly specials, happy hours, trivia, and recurring events in The Villages, Florida.'
+        ? 'About The Bubble and Beyond, a guide to weekly activities, live music, markets, and food specials in The Villages, Florida.'
         : page === 'contact'
-          ? 'Contact The Bubble and Beyond with a recurring special, happy hour, event, or correction.'
-            : `See recurring specials, happy hours, and weekly events for ${selectedLocation?.name || 'this location'}.`;
+          ? 'Contact The Bubble and Beyond with an activity, special, event, or correction.'
+            : `See activities, specials, and events for ${selectedLocation?.name || 'this location'}.`;
     document.title = pageTitle;
     document.querySelector('meta[name="description"]')?.setAttribute('content', description);
     document.querySelector('meta[property="og:title"]')?.setAttribute('content', pageTitle);
@@ -409,7 +408,7 @@ export default function App() {
       '@type': 'WebSite',
       name: 'The Bubble and Beyond',
       url: window.location.origin + base,
-      description: 'Recurring happy hours, weekly specials, trivia, and events.',
+      description: 'Weekly activities, live music, markets, and food specials.',
     };
     let schemaTag = document.getElementById('site-structured-data');
     if (!schemaTag) { schemaTag = document.createElement('script'); schemaTag.id = 'site-structured-data'; schemaTag.type = 'application/ld+json'; document.head.appendChild(schemaTag); }
@@ -429,7 +428,7 @@ export default function App() {
         {!compact ? <View style={styles.headerBadge}><Text style={styles.headerBadgeText}>THE VILLAGES, FL</Text></View> : null}
       </View>
 
-      {PREVIEW && <Text style={styles.preview}>The Villages, Florida · Fictional venues and sample deals</Text>}
+      <Text style={styles.preview}>The Villages &amp; beyond · Check dates for monthly and alternating events.</Text>
       {page === 'days' ? <ScrollView
         key={day}
         dataSet={{ fadePage: 'true' }}
@@ -446,14 +445,14 @@ export default function App() {
         </View>
 
         <View style={[styles.grid, compact && styles.compactGrid]}>
-          <DealSection title="Specials" eyebrow="TODAY'S" deals={specials} accent="red" compact={compact} onLocation={showLocation} locations={locationDetails} />
-          <DealSection title="Happy Hour" eyebrow="CHEERS TO" deals={happyHours} accent="green" compact={compact} onLocation={showLocation} locations={locationDetails} />
-          <DealSection title="Events" eyebrow="RECURRING" deals={recurringEvents} accent="gold" compact={compact} onLocation={showLocation} locations={locationDetails} />
+          <DealSection title="Activities & Clubs" eyebrow="GET INVOLVED" deals={activities} accent="red" compact={compact} onLocation={showLocation} locations={locationDetails} />
+          <DealSection title="Music & Entertainment" eyebrow="WHAT'S ON" deals={recurringEvents} accent="green" compact={compact} onLocation={showLocation} locations={locationDetails} />
+          <DealSection title="Food & Drink" eyebrow="LOCAL FLAVORS" deals={food} accent="gold" compact={compact} onLocation={showLocation} locations={locationDetails} />
         </View>
 
         <View style={[styles.footerNote, compact && styles.compactFooterNote]}>
           <Text style={styles.footerMark}>B&B</Text>
-          <Text style={styles.footerText}>Deals can change. Be kind, tip well, and check with the spot before ordering.</Text>
+          <Text style={styles.footerText}>Schedules can change. Confirm dates, times, and participation requirements with the venue.</Text>
         </View>
         <View style={styles.attribution}>
           <View style={styles.byline}>
@@ -496,17 +495,17 @@ export default function App() {
 
         </View>
         <View style={[styles.aboutCard, compact && styles.compactCard, compact && styles.compactAboutCard]}>
-          <Text style={styles.aboutLead}>The Bubble and Beyond was made to answer one question quickly: where can I find a dependable deal or event today?</Text>
-          <Text style={styles.aboutBody}>Its purpose is intentionally simple—no accounts, no feeds, and no frills. Just recurring specials, established happy hours, and weekly events organized by day so they are easy to find and use.</Text>
+          <Text style={styles.aboutLead}>The Bubble and Beyond was made to answer one question quickly: what’s happening in and around The Villages today?</Text>
+          <Text style={styles.aboutBody}>Its purpose is intentionally simple—no accounts, no feeds, and no frills. Just activities, live music, markets, and food specials organized by day so they are easy to find and use.</Text>
           <View style={styles.aboutCallout}>
             <Text style={styles.aboutCalloutTitle}>LOOKING FOR ONE-OFF EVENTS?</Text>
             <Text style={styles.aboutCalloutText}>Pop-ups, concerts, holiday promotions, and other one-time events are left out. Use each location's social media page to find those timely announcements directly from the source.</Text>
           </View>
-          <Text style={styles.aboutBody}>Specials can still change, so check with the location before ordering.</Text>
+          <Text style={styles.aboutBody}>Some activities meet only on specific dates. Check the schedule with the venue before visiting.</Text>
           <View style={styles.trackedSection}>
             <Text style={styles.trackedKicker}>THE DIRECTORY</Text>
             <Text accessibilityRole="header" aria-level="2" style={styles.trackedTitle}>PLACES WE'RE TRACKING</Text>
-            <Text style={styles.trackedIntro}>Every location currently on our radar—even when it doesn't have a special listed yet.</Text>
+            <Text style={styles.trackedIntro}>Browse the places in this guide.</Text>
             <View style={styles.trackedGrid}>
               {locations.map((location) => (
                 <View key={location} style={[styles.trackedItem, compact && styles.compactTrackedItem]}>

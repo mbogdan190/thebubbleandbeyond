@@ -7,7 +7,7 @@ const outputFile = resolve(root, 'public/deals.csv');
 const locationsOutputFile = resolve(root, 'public/locations.json');
 const locationDetailsOutputFile = resolve(root, 'public/location-details.json');
 const validDays = new Set(['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']);
-const validTypes = new Set(['special', 'happy hour', 'event']);
+const validTypes = new Set(['special', 'happy hour', 'event', 'activity']);
 const dayOrder = [...validDays];
 
 function valueForLabel(markdown, label) {
@@ -77,15 +77,17 @@ for (const file of files) {
     errors.push(`${file}: missing location name heading`);
     continue;
   }
-  locations.push(location);
-  locationDetails.push({
-    name: location,
-    slug: file.replace(/\.md$/, ''),
-    mapurl: mapUrl,
-    facebookurl: facebookUrl,
-    instagramurl: instagramUrl,
-    websiteurl: websiteUrl,
-  });
+  if (location !== 'Venue to confirm') {
+    locations.push(location);
+    locationDetails.push({
+      name: location,
+      slug: file.replace(/\.md$/, ''),
+      mapurl: mapUrl,
+      facebookurl: facebookUrl,
+      instagramurl: instagramUrl,
+      websiteurl: websiteUrl,
+    });
+  }
 
   for (const [index, line] of rows.entries()) {
     const cells = line.split('|').slice(1, -1).map((cell) => cell.trim());

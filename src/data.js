@@ -34,10 +34,6 @@ export function parseCSV(text) {
   return valid.map((item) => ({
     ...item,
     day: DAYS.find((day) => day.toLowerCase() === item.day.toLowerCase()),
-    type: item.type.toLowerCase().includes('happy')
-      ? 'happy hour'
-      : item.type.toLowerCase().includes('event')
-        ? 'event'
-        : 'special',
+    type: item.type.toLowerCase(),
   }));
 }

@@ -1,8 +1,8 @@
 # The Bubble and Beyond
 
-A React Native Web guide to daily specials and happy hours. The current day opens automatically; swipe, use the side arrows, or open the menu to move through the week.
+A React Native Web guide to local activities, music, markets, and food specials. The current day opens automatically; swipe, use the side arrows, or open the menu to move through the week.
 
-The five fictional venues cover all seven days. Replace their files in content/locations with real listings for The Villages, Florida. Set VITE_DEMO_DATA=false in .env.local or the hosting environment and rebuild to remove the demo notice and enable map searches.
+The initial schedule comes from Sheet1. Each venue file lists its source cells in Notes. Workbook files stay local.
 
 ## Run locally
 
@@ -23,7 +23,7 @@ npm run generate:csv
 
 This validates every location file and generates `public/deals.csv`. Production builds run the generator automatically. Copy `content/locations/_template.md` when adding a new venue.
 
-Deal types can be `special`, `happy hour`, or `event`. Use events for standing weekly activities such as trivia, not one-off events.
+Deal types can be `activity`, `event`, `special`, or `happy hour`. Use events for standing weekly activities such as trivia, not one-off events.
 
 Google Maps, Facebook, Instagram, and Website URLs are optional. Fill in **Facebook URL** or **Instagram URL** with a full profile URL. Each supplied link appears on the daily listing and venue page. Leave both blank to hide social links.
 

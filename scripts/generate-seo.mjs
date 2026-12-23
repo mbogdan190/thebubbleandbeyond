@@ -1,4 +1,4 @@
-import { copyFile, mkdir, readdir, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
 const siteUrl = (process.env.SITE_URL || process.env.URL || process.env.CF_PAGES_URL || '').replace(/\/$/, '');
@@ -8,11 +8,8 @@ if (!siteUrl) {
   process.exit(0);
 }
 
-const locationFiles = await readdir(resolve(import.meta.dirname, '../content/locations'));
-const locationRoutes = locationFiles
-  .filter((file) => file.endsWith('.md') && !file.startsWith('_') && file !== 'README.md')
-  .map((file) => `locations/${file.replace(/\.md$/, '')}`)
-  .sort();
+const locations = JSON.parse(await readFile(resolve(import.meta.dirname, '../dist/location-details.json'), 'utf8'));
+const locationRoutes = locations.map(({ slug }) => `locations/${slug}`).sort();
 const routes = ['', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday', 'about', 'contact', ...locationRoutes];
 // GitHub Pages serves a directory index for each shareable app route.
 const dist = resolve(import.meta.dirname, '../dist');
