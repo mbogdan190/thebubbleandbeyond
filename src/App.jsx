@@ -421,10 +421,7 @@ export default function App() {
         <Pressable aria-label="Open day menu" style={[styles.menuButton, compact && styles.compactMenuButton]} onPress={() => setMenuOpen(true)}>
           <View style={styles.menuLine} /><View style={styles.menuLine} /><View style={styles.menuLine} />
         </Pressable>
-        <View style={{ alignItems: 'center' }}>
-          <img src={base + "images/bubble-icon.svg"} alt="The Bubble and Beyond" width={compact ? 106 : 130} height={compact ? 106 : 130} />
-          <Text style={styles.weeklySubtitle}>WEEKLY</Text>
-        </View>
+        <img src={base + "images/bubble-icon.svg"} alt="The Bubble and Beyond" width={compact ? 106 : 130} height={compact ? 106 : 130} />
         {!compact ? <View style={styles.headerBadge}><Text style={styles.headerBadgeText}>THE VILLAGES, FL</Text></View> : null}
       </View>
 
@@ -549,9 +546,8 @@ const styles = {
   scroll: { flex: 1 },
   content: { width: '100%', maxWidth: 1120, alignSelf: 'center', paddingHorizontal: 72, paddingTop: 24, paddingBottom: 130 },
   preview: { textAlign: 'center', padding: 7, backgroundColor: '#e4ecdf', color: '#36533e', fontFamily: 'DM Sans', fontSize: 12 },
-  header: { height: 156, borderBottomWidth: 1, borderBottomColor: '#d4ded0', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 28, backgroundColor: '#153e32', zIndex: 5 },
-  weeklySubtitle: { color: '#f4dfa9', fontFamily: 'DM Sans', fontWeight: '700', fontSize: 11, letterSpacing: 4, marginTop: 2 },
-  compactHeader: { height: 132, paddingHorizontal: 18 },
+  header: { height: 144, borderBottomWidth: 1, borderBottomColor: '#d4ded0', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 28, backgroundColor: '#153e32', zIndex: 5 },
+  compactHeader: { height: 120, paddingHorizontal: 18 },
   menuButton: { position: 'absolute', left: 28, width: 48, height: 48, alignItems: 'center', justifyContent: 'center', borderRadius: 24, borderWidth: 1, borderColor: '#fffef4' },
   compactMenuButton: { left: 16, width: 44, height: 44 },
   menuLine: { width: 20, height: 2, backgroundColor: '#fffef4', marginVertical: 2 },
