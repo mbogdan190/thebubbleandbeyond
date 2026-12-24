@@ -7,6 +7,7 @@ const logoSrc = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(bubbleL
 
 const Outside = React.lazy(() => import('./Outside'));
 
+const homeTitle = document.title;
 const LAST_UPDATED = new Intl.DateTimeFormat('en-US', {
   month: 'long',
   day: 'numeric',
@@ -388,7 +389,7 @@ export default function App() {
   useEffect(() => {
     const selectedLocation = locationDetails.find((item) => item.slug === locationSlug);
     const pageName = page === 'beyond-the-bubble' ? 'Beyond the Bubble' : page === 'about' ? 'About' : page === 'contact' ? 'Contact' : selectedLocation?.name || 'Location';
-    const pageTitle = page === 'days'
+    const pageTitle = !appPath() ? homeTitle : page === 'days'
       ? `${day} Activities & Events | The Bubble and Beyond`
       : `${pageName} | The Bubble and Beyond`;
     const description = page === 'days'
