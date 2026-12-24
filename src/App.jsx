@@ -271,7 +271,8 @@ function SideMenu({ open, onClose, activeDay, onSelect, onContact, contactActive
 export default function App() {
   const { width } = useWindowDimensions();
   const compact = width < 940;
-  const todayIndex = (new Date().getDay() + 6) % 7;
+  const getTodayIndex = () => (new Date().getDay() + 6) % 7;
+  const todayIndex = getTodayIndex();
   const initialSlug = appPath().split('/').filter(Boolean)[0]?.toLowerCase();
   const initialLocation = locationFromPath(appPath());
   const initialDayIndex = DAYS.findIndex((item) => item.toLowerCase() === initialSlug);
@@ -434,15 +435,26 @@ export default function App() {
         <Pressable aria-label="Open day menu" style={[styles.menuButton, compact && styles.compactMenuButton]} onPress={() => setMenuOpen(true)}>
           <View style={styles.menuLine} /><View style={styles.menuLine} /><View style={styles.menuLine} />
         </Pressable>
-        <img
-          src={logoSrc}
-          alt="The Bubble and Beyond"
-          width={compact ? 106 : 130}
-          height={compact ? 106 : 130}
-          onError={({ currentTarget }) => {
-            if (currentTarget.src === logoSrc) currentTarget.src = base + 'images/bubble-icon-512.png';
+        <a
+          href={pageUrl(DAYS[todayIndex].toLowerCase())}
+          aria-label="The Bubble and Beyond — View today’s deals and activities"
+          onClick={(event) => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            goTo(getTodayIndex());
           }}
-        />
+        >
+          <img
+            style={{ display: 'block' }}
+            src={logoSrc}
+            alt="The Bubble and Beyond"
+            width={compact ? 106 : 130}
+            height={compact ? 106 : 130}
+            onError={({ currentTarget }) => {
+              if (currentTarget.src === logoSrc) currentTarget.src = base + 'images/bubble-icon-512.png';
+            }}
+          />
+        </a>
         {!compact ? <View style={styles.headerBadge}><Text style={styles.headerBadgeText}>THE VILLAGES, FL</Text></View> : null}
       </View>
 
