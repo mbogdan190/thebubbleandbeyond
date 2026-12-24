@@ -1,6 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Linking, Pressable, ScrollView, Text, useWindowDimensions, View } from 'react-native';
 import { DAYS, parseCSV, BUNDLED_DEALS } from './data';
+import bubbleLogo from '../public/images/bubble-icon.svg?raw';
+
+const logoSrc = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(bubbleLogo);
 
 const Outside = React.lazy(() => import('./Outside'));
 
@@ -430,7 +433,15 @@ export default function App() {
         <Pressable aria-label="Open day menu" style={[styles.menuButton, compact && styles.compactMenuButton]} onPress={() => setMenuOpen(true)}>
           <View style={styles.menuLine} /><View style={styles.menuLine} /><View style={styles.menuLine} />
         </Pressable>
-        <img src={base + "images/bubble-icon.svg"} alt="The Bubble and Beyond" width={compact ? 106 : 130} height={compact ? 106 : 130} />
+        <img
+          src={logoSrc}
+          alt="The Bubble and Beyond"
+          width={compact ? 106 : 130}
+          height={compact ? 106 : 130}
+          onError={({ currentTarget }) => {
+            if (currentTarget.src === logoSrc) currentTarget.src = base + 'images/bubble-icon-512.png';
+          }}
+        />
         {!compact ? <View style={styles.headerBadge}><Text style={styles.headerBadgeText}>THE VILLAGES, FL</Text></View> : null}
       </View>
 
