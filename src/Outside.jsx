@@ -6,7 +6,7 @@ import 'leaflet.markercluster/dist/MarkerCluster.css';
 import places from '../content/outside.json';
 import './outside.css';
 
-const sections = ['Outside bubble', 'Random'];
+const destinations = [...places].sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base', ignorePunctuation: true }));
 const normalize = (text) => text.toLowerCase().replace(/[’']/g, '');
 const mapsLink = (place) => 'https://www.google.com/maps/search/?api=1&query=' + place.point.join(',');
 
@@ -87,12 +87,10 @@ function PlaceMap({ results, focus }) {
 
 export default function Outside() {
   const [query, setQuery] = useState('');
-  const [section, setSection] = useState('All');
   const [focus, setFocus] = useState(null);
-  const results = useMemo(() => places.filter(p =>
-    (section === 'All' || section === p.section) &&
+  const results = useMemo(() => destinations.filter(p =>
     normalize([p.name, p.area, p.description].join(' ')).includes(normalize(query.trim()))
-  ), [query, section]);
+  ), [query]);
   const pinCount = results.filter(p => p.point).length;
 
   return <main className="trips">
@@ -104,8 +102,6 @@ export default function Outside() {
     <div className="tripFilters">
       <input type="search" placeholder="Search places, towns or activities" aria-label="Search destinations"
         value={query} onChange={e => { setQuery(e.target.value); setFocus(null); }} />
-      <div>{['All', ...sections].map(s => <button key={s} aria-pressed={section === s}
-        onClick={() => { setSection(s); setFocus(null); }}>{s}</button>)}</div>
     </div>
     <div className="tripSummary">
       <span aria-live="polite">{results.length} {results.length === 1 ? 'entry' : 'entries'} · {pinCount} mapped</span>
@@ -115,27 +111,18 @@ export default function Outside() {
       <PlaceMap results={results} focus={focus} />
       <small>Pins are approximate. Towns and parks use area markers. Select a numbered circle to zoom in. Check opening times before traveling.</small>
     </>}
-    {!results.length && <p>No matches. <button onClick={() => { setQuery(''); setSection('All'); setFocus(null); }}>Clear filters</button></p>}
-    <div id="destination-list">
-      {sections.map(s => {
-        const items = results.filter(p => p.section === s || (p.section === 'Both' && s === (section === 'All' ? sections[0] : section)));
-        if (!items.length) return null;
-        return <section key={s}>
-          <h2>{s} <span>{items.length}</span></h2>
-          <ul>{items.map(p => <li key={p.name}>
-            <div>
-              <h3>{p.name}</h3>
-              {p.area && <span className="tripArea">{p.area}</span>}
-              {p.description && <p>{p.description}</p>}
-            </div>
-            {p.point ? <div className="tripActions">
-              <button aria-label={'Show ' + p.name + ' on map'} onClick={() => setFocus({ place: p })}>Show on map</button>
-              <a href={mapsLink(p)} target="_blank" rel="noreferrer">Google Maps ↗</a>
-            </div> : <em>(location pin TBD)</em>}
-          </li>)}</ul>
-        </section>;
-      })}
-    </div>
+    {!results.length && <p>No matches. <button onClick={() => { setQuery(''); setFocus(null); }}>Clear search</button></p>}
+    <ul id="destination-list">{results.map(p => <li key={p.name}>
+      <div>
+        <h2>{p.name}</h2>
+        {p.area && <span className="tripArea">{p.area}</span>}
+        {p.description && <p>{p.description}</p>}
+      </div>
+      {p.point ? <div className="tripActions">
+        <button aria-label={'Show ' + p.name + ' on map'} onClick={() => setFocus({ place: p })}>Show on map</button>
+        <a href={mapsLink(p)} target="_blank" rel="noreferrer">Google Maps ↗</a>
+      </div> : <em>(location pin TBD)</em>}
+    </li>)}</ul>
     <small>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL). Additional street locations from the <a href="https://geocoding.geo.census.gov/">U.S. Census Geocoder</a>.</small>
   </main>;
 }
