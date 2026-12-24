@@ -1,6 +1,6 @@
 # Burns Drugstore, Leesburg
 
-**Google Maps URL:**
+**Google Maps URL:** https://maps.app.goo.gl/3qcaTvRkTUFgZzTJA
 
 **Facebook URL:**
 
@@ -14,4 +14,4 @@
 
 | Day | Type | Deal | Time | Last verified |
 | --- | --- | --- | --- | --- |
-| Thursday | event | Speakeasy (password required) | 7 PM |  |
+| Thursday | event | Speakeasy inside Slice Pizza (password required) | 7 PM |  |

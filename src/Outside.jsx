@@ -8,7 +8,7 @@ import './outside.css';
 
 const destinations = [...places].sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base', ignorePunctuation: true }));
 const normalize = (text) => text.toLowerCase().replace(/[’']/g, '');
-const mapsLink = (place) => 'https://www.google.com/maps/search/?api=1&query=' + place.point.join(',');
+const mapsLink = (place) => place.mapsUrl || 'https://www.google.com/maps/search/?api=1&query=' + place.point.join(',');
 
 function PlaceMap({ results, focus }) {
   const container = useRef(null);

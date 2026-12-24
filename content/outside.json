@@ -3,7 +3,7 @@
   {"name":"Blue Gator Tiki Bar & Restaurant","area":"Dunnellon","description":"A waterfront meal after a day on the river.","point":[29.045675,-82.46423],"source":"OSM"},
   {"name":"Breakfast at Tiffany’s","area":"Leesburg","description":"Start the day with breakfast downtown.","point":[28.810968,-81.877466],"source":"Census"},
   {"name":"Bully Brewing","area":"Leesburg","description":"Check the open mic calendar.","point":[28.828699,-81.89853],"source":"Census"},
-  {"name":"Burns Drugstore","area":"Leesburg","description":"Check Facebook for the current speakeasy password and evening hours.","point":[28.811015,-81.876229],"source":"Census"},
+  {"name":"Burns Drugstore","area":"Leesburg","description":"This speakeasy is inside Slice Pizza. Check Facebook for the current password and evening hours.","mapsUrl":"https://maps.app.goo.gl/3qcaTvRkTUFgZzTJA","point":[28.811015,-81.876229],"source":"Census"},
   {"name":"Captain Jack’s Airboat Tours","area":"Everglades City","description":"An airboat excursion through the Everglades.","point":[25.870843,-81.383704],"source":"OSM"},
   {"name":"CatBoat Adventure Tours","area":"Mount Dora","description":"Drive a catboat across Lake Dora and through the canals.","point":[28.797719,-81.6442],"source":"Census"},
   {"name":"Catboat Escapes","area":"Clermont","description":"Try a guided outing in a two-person catboat.","point":[28.52951,-81.783133],"source":"Census"},
