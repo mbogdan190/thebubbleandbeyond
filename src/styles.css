@@ -4,6 +4,29 @@
 html, body, #root { margin: 0; min-height: 100%; }
 body { background: #f4f6ef; overscroll-behavior-x: none; }
 button { font: inherit; }
+.beyondBanner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 12px;
+  background: #f2e5be;
+  color: #153e32;
+  border-bottom: 1px solid #dbcb9e;
+  text-decoration: none;
+  font: 14px/1.4 'DM Sans', sans-serif;
+}
+.beyondBanner > span:first-of-type { display: flex; align-items: center; gap: 16px; }
+.beyondBanner strong { font: 22px/1.2 Georgia, serif; }
+.beyondArrow { font-size: 24px; line-height: 1; }
+.beyondBanner:hover { background: #edd9a1; }
+.beyondBanner:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+.beyondBanner:focus-visible { outline: 3px solid #153e32; outline-offset: -4px; }
+@media (max-width: 620px) {
+  .beyondBanner { gap: 10px; font-size: 12px; text-align: center; }
+  .beyondBanner > span:first-of-type { flex-direction: column; gap: 2px; }
+  .beyondBanner strong { font-size: 20px; }
+}
 [data-fade-page="true"] { animation: page-fade-in 480ms ease-out both; }
 @keyframes page-fade-in {
   from { opacity: 0; }

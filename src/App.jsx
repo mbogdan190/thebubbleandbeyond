@@ -434,7 +434,19 @@ export default function App() {
         {!compact ? <View style={styles.headerBadge}><Text style={styles.headerBadgeText}>THE VILLAGES, FL</Text></View> : null}
       </View>
 
-      {page === 'days' && <Text style={styles.preview}>The Villages &amp; beyond · Check dates for monthly and alternating events.</Text>}
+      {page === 'days' && (
+        <a className="beyondBanner" href={pageUrl('outside-the-bubble')}>
+          <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M17 7l-3 7-7 3 3-7z" strokeLinejoin="round" />
+          </svg>
+          <span>
+            <strong>Outside the Bubble</strong>
+            <span>Explore Florida day trips on the map</span>
+          </span>
+          <span aria-hidden="true" className="beyondArrow">→</span>
+        </a>
+      )}
       {page === 'days' ? <ScrollView
         key={day}
         dataSet={{ fadePage: 'true' }}
@@ -458,7 +470,7 @@ export default function App() {
 
         <View style={[styles.footerNote, compact && styles.compactFooterNote]}>
           <Text style={styles.footerMark}>B&B</Text>
-          <Text style={styles.footerText}>Schedules can change. Confirm dates, times, and participation requirements with the venue.</Text>
+          <Text style={styles.footerText}>Check dates for monthly and alternating events. Confirm times and participation requirements with the venue.</Text>
         </View>
         <View style={styles.attribution}>
           <View style={styles.byline}>
