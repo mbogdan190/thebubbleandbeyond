@@ -10,7 +10,7 @@ if (!siteUrl) {
 
 const locations = JSON.parse(await readFile(resolve(import.meta.dirname, '../dist/location-details.json'), 'utf8'));
 const locationRoutes = locations.map(({ slug }) => `locations/${slug}`).sort();
-const routes = ['', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday', 'about', 'contact', 'outside-the-bubble', ...locationRoutes];
+const routes = ['', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday', 'about', 'contact', 'beyond-the-bubble', ...locationRoutes];
 // GitHub Pages serves a directory index for each shareable app route.
 const dist = resolve(import.meta.dirname, '../dist');
 for (const route of routes.filter(Boolean)) {

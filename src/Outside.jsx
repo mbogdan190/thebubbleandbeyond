@@ -96,7 +96,7 @@ export default function Outside() {
   return <main className="trips">
     <header>
       <span>FLORIDA DAY TRIPS &amp; GETAWAYS</span>
-      <h1>Outside the Bubble</h1>
+      <h1>Beyond the Bubble</h1>
       <p>Find a spring to paddle, a place for lunch or a town to explore.</p>
     </header>
     <div className="tripFilters">

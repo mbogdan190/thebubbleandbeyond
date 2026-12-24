@@ -234,9 +234,9 @@ function SideMenu({ open, onClose, activeDay, onSelect, onContact, contactActive
           ))}
         </View>
         <Text style={styles.menuLabel}>MORE</Text>
-        <Pressable accessibilityRole="link" href={pageUrl('outside-the-bubble')} style={[styles.dayLink, outsideActive && styles.activeDayLink]} onPress={(event) => { event.preventDefault(); onOutside(); }}>
+        <Pressable accessibilityRole="link" href={pageUrl('beyond-the-bubble')} style={[styles.dayLink, outsideActive && styles.activeDayLink]} onPress={(event) => { event.preventDefault(); onOutside(); }}>
           <Text style={styles.dayNumber}>✦</Text>
-          <Text style={[styles.dayName, outsideActive && styles.activeDayName]}>Outside the Bubble</Text>
+          <Text style={[styles.dayName, outsideActive && styles.activeDayName]}>Beyond the Bubble</Text>
           <Text style={styles.dayArrow}>→</Text>
         </Pressable>
         <Pressable accessibilityRole="link" href={pageUrl('about')} style={[styles.dayLink, aboutActive && styles.activeDayLink]} onPress={(event) => { event.preventDefault(); onAbout(); }}>
@@ -276,7 +276,7 @@ export default function App() {
   const initialDayIndex = DAYS.findIndex((item) => item.toLowerCase() === initialSlug);
   const [dayIndex, setDayIndex] = useState(initialDayIndex >= 0 ? initialDayIndex : todayIndex);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [page, setPage] = useState(initialLocation ? 'location' : ['about', 'contact', 'outside-the-bubble'].includes(initialSlug) ? initialSlug : 'days');
+  const [page, setPage] = useState(initialLocation ? 'location' : ['about', 'contact', 'beyond-the-bubble'].includes(initialSlug) ? initialSlug : 'days');
   const [locationSlug, setLocationSlug] = useState(initialLocation?.slug || null);
   const [deals, setDeals] = useState(BUNDLED_DEALS);
   const [locations, setLocations] = useState([...new Set(BUNDLED_DEALS.map((item) => item.location))].sort());
@@ -321,7 +321,7 @@ export default function App() {
       const index = DAYS.findIndex((item) => item.toLowerCase() === slug);
       if (index >= 0) { setDayIndex(index); setPage('days'); }
       else if (pathLocation) { setLocationSlug(pathLocation.slug); setPage('location'); }
-      else if (['about', 'contact', 'outside-the-bubble'].includes(slug)) setPage(slug);
+      else if (['about', 'contact', 'beyond-the-bubble'].includes(slug)) setPage(slug);
       else { setDayIndex(todayIndex); setPage('days'); }
     };
     window.addEventListener('popstate', handleHistory);
@@ -387,13 +387,13 @@ export default function App() {
 
   useEffect(() => {
     const selectedLocation = locationDetails.find((item) => item.slug === locationSlug);
-    const pageName = page === 'outside-the-bubble' ? 'Outside the Bubble' : page === 'about' ? 'About' : page === 'contact' ? 'Contact' : selectedLocation?.name || 'Location';
+    const pageName = page === 'beyond-the-bubble' ? 'Beyond the Bubble' : page === 'about' ? 'About' : page === 'contact' ? 'Contact' : selectedLocation?.name || 'Location';
     const pageTitle = page === 'days'
       ? `${day} Activities & Events | The Bubble and Beyond`
       : `${pageName} | The Bubble and Beyond`;
     const description = page === 'days'
       ? `Find ${day} activities, live music, markets, and food specials in The Villages, Florida.`
-      : page === 'outside-the-bubble'
+      : page === 'beyond-the-bubble'
         ? 'Explore Florida day trips, springs, restaurants and live entertainment in a searchable list and map.'
       : page === 'about'
         ? 'About The Bubble and Beyond, a guide to weekly activities, live music, markets, and food specials in The Villages, Florida.'
@@ -446,13 +446,13 @@ export default function App() {
       </View>
 
       {page === 'days' && (
-        <a className="beyondBanner" href={pageUrl('outside-the-bubble')}>
+        <a className="beyondBanner" href={pageUrl('beyond-the-bubble')}>
           <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
             <circle cx="12" cy="12" r="10" />
             <path d="M17 7l-3 7-7 3 3-7z" strokeLinejoin="round" />
           </svg>
           <span>
-            <strong>Outside the Bubble</strong>
+            <strong>Beyond the Bubble</strong>
             <span>Explore Florida day trips on the map</span>
           </span>
           <span aria-hidden="true" className="beyondArrow">→</span>
@@ -515,7 +515,7 @@ export default function App() {
             </Pressable>
           </View>
         </View>
-      </ScrollView> : page === 'outside-the-bubble' ? (
+      </ScrollView> : page === 'beyond-the-bubble' ? (
         <React.Suspense fallback={<Text style={styles.preview}>Loading Florida destinations…</Text>}>
           <Outside />
         </React.Suspense>
@@ -572,7 +572,7 @@ export default function App() {
           </View>
         </View>
       ) : null}
-      <SideMenu open={menuOpen} onClose={() => setMenuOpen(false)} activeDay={page === 'days' ? day : null} onSelect={goTo} onContact={showContact} contactActive={page === 'contact'} onOutside={() => showInfo('outside-the-bubble')} outsideActive={page === 'outside-the-bubble'} onAbout={() => showInfo('about')} aboutActive={page === 'about'} onLocation={showLocation} locationActive={page === 'location' ? locationSlug : null} locations={locationDetails} />
+      <SideMenu open={menuOpen} onClose={() => setMenuOpen(false)} activeDay={page === 'days' ? day : null} onSelect={goTo} onContact={showContact} contactActive={page === 'contact'} onOutside={() => showInfo('beyond-the-bubble')} outsideActive={page === 'beyond-the-bubble'} onAbout={() => showInfo('about')} aboutActive={page === 'about'} onLocation={showLocation} locationActive={page === 'location' ? locationSlug : null} locations={locationDetails} />
     </View>
   );
 }
