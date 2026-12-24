@@ -234,9 +234,22 @@ function SideMenu({ open, onClose, activeDay, onSelect, onContact, contactActive
           ))}
         </View>
         <Text style={styles.menuLabel}>MORE</Text>
+        <Pressable accessibilityRole="button" accessibilityState={{ expanded: locationsOpen }} style={[styles.dayLink, locationActive && styles.activeDayLink]} onPress={() => setLocationsOpen((value) => !value)}>
+          <Text style={styles.dayNumber}>◆</Text>
+          <Text style={[styles.dayName, locationActive && styles.activeDayName]}>Bubble Locations</Text>
+          <Text style={[styles.dayArrow, styles.locationsMenuArrow, locationsOpen && styles.locationsMenuArrowOpen]}>›</Text>
+        </Pressable>
+        {locationsOpen ? <View style={styles.locationMenuList}>
+          {locations.map((location) => (
+            <Pressable accessibilityRole="link" href={pageUrl(`locations/${location.slug}`)} key={location.slug} style={[styles.locationMenuLink, locationActive === location.slug && styles.activeLocationMenuLink]} onPress={(event) => { event.preventDefault(); onLocation(location.slug); }}>
+              <Text style={[styles.locationMenuName, locationActive === location.slug && styles.activeLocationMenuName]}>{location.name}</Text>
+              <Text style={styles.dayArrow}>→</Text>
+            </Pressable>
+          ))}
+        </View> : null}
         <Pressable accessibilityRole="link" href={pageUrl('beyond-the-bubble')} style={[styles.dayLink, outsideActive && styles.activeDayLink]} onPress={(event) => { event.preventDefault(); onOutside(); }}>
           <Text style={styles.dayNumber}>✦</Text>
-          <Text style={[styles.dayName, outsideActive && styles.activeDayName]}>Beyond the Bubble</Text>
+          <Text style={[styles.dayName, outsideActive && styles.activeDayName]}>Beyond Locations</Text>
           <Text style={styles.dayArrow}>→</Text>
         </Pressable>
         <Pressable accessibilityRole="link" href={pageUrl('about')} style={[styles.dayLink, aboutActive && styles.activeDayLink]} onPress={(event) => { event.preventDefault(); onAbout(); }}>
@@ -249,19 +262,6 @@ function SideMenu({ open, onClose, activeDay, onSelect, onContact, contactActive
           <Text style={[styles.dayName, contactActive && styles.activeDayName]}>Contact</Text>
           <Text style={styles.dayArrow}>→</Text>
         </Pressable>
-        <Pressable accessibilityRole="button" accessibilityState={{ expanded: locationsOpen }} style={[styles.dayLink, locationActive && styles.activeDayLink]} onPress={() => setLocationsOpen((value) => !value)}>
-          <Text style={styles.dayNumber}>◆</Text>
-          <Text style={[styles.dayName, locationActive && styles.activeDayName]}>Locations</Text>
-          <Text style={[styles.dayArrow, styles.locationsMenuArrow, locationsOpen && styles.locationsMenuArrowOpen]}>›</Text>
-        </Pressable>
-        {locationsOpen ? <View style={styles.locationMenuList}>
-          {locations.map((location) => (
-            <Pressable accessibilityRole="link" href={pageUrl(`locations/${location.slug}`)} key={location.slug} style={[styles.locationMenuLink, locationActive === location.slug && styles.activeLocationMenuLink]} onPress={(event) => { event.preventDefault(); onLocation(location.slug); }}>
-              <Text style={[styles.locationMenuName, locationActive === location.slug && styles.activeLocationMenuName]}>{location.name}</Text>
-              <Text style={styles.dayArrow}>→</Text>
-            </Pressable>
-          ))}
-        </View> : null}
       </View>
     </View>
   );
