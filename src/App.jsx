@@ -250,7 +250,7 @@ function SideMenu({ open, onClose, activeDay, onSelect, onContact, contactActive
         </View> : null}
         <Pressable accessibilityRole="link" href={pageUrl('beyond-the-bubble')} style={[styles.dayLink, outsideActive && styles.activeDayLink]} onPress={(event) => { event.preventDefault(); onOutside(); }}>
           <Text style={styles.dayNumber}>✦</Text>
-          <Text style={[styles.dayName, outsideActive && styles.activeDayName]}>Beyond Locations</Text>
+          <Text style={[styles.dayName, outsideActive && styles.activeDayName]}>Beyond the Bubble</Text>
           <Text style={styles.dayArrow}>→</Text>
         </Pressable>
         <Pressable accessibilityRole="link" href={pageUrl('about')} style={[styles.dayLink, aboutActive && styles.activeDayLink]} onPress={(event) => { event.preventDefault(); onAbout(); }}>
