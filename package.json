@@ -11,10 +11,11 @@
   },
   "dependencies": {
     "@vitejs/plugin-react": "latest",
-    "vite": "latest",
+    "leaflet": "^1.9.4",
+    "leaflet.markercluster": "^1.5.3",
     "react": "latest",
     "react-dom": "latest",
-    "react-native-web": "latest"
-  },
-  "devDependencies": {}
+    "react-native-web": "latest",
+    "vite": "latest"
+  }
 }

@@ -2,6 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Linking, Pressable, ScrollView, Text, useWindowDimensions, View } from 'react-native';
 import { DAYS, parseCSV, BUNDLED_DEALS } from './data';
 
+const Outside = React.lazy(() => import('./Outside'));
+
 const LAST_UPDATED = new Intl.DateTimeFormat('en-US', {
   month: 'long',
   day: 'numeric',
@@ -204,7 +206,7 @@ function LocationPage({ location, deals, compact, onToday, todayHref }) {
   );
 }
 
-function SideMenu({ open, onClose, activeDay, onSelect, onContact, contactActive, onAbout, aboutActive, onLocation, locationActive, locations }) {
+function SideMenu({ open, onClose, activeDay, onSelect, onContact, contactActive, onAbout, aboutActive, onOutside, outsideActive, onLocation, locationActive, locations }) {
   const [locationsOpen, setLocationsOpen] = useState(Boolean(locationActive));
   if (!open) return null;
   return (
@@ -229,6 +231,11 @@ function SideMenu({ open, onClose, activeDay, onSelect, onContact, contactActive
           ))}
         </View>
         <Text style={styles.menuLabel}>MORE</Text>
+        <Pressable accessibilityRole="link" href={pageUrl('outside-the-bubble')} style={[styles.dayLink, outsideActive && styles.activeDayLink]} onPress={(event) => { event.preventDefault(); onOutside(); }}>
+          <Text style={styles.dayNumber}>✦</Text>
+          <Text style={[styles.dayName, outsideActive && styles.activeDayName]}>Outside the Bubble</Text>
+          <Text style={styles.dayArrow}>→</Text>
+        </Pressable>
         <Pressable accessibilityRole="link" href={pageUrl('about')} style={[styles.dayLink, aboutActive && styles.activeDayLink]} onPress={(event) => { event.preventDefault(); onAbout(); }}>
           <Text style={styles.dayNumber}>✦</Text>
           <Text style={[styles.dayName, aboutActive && styles.activeDayName]}>About</Text>
@@ -266,7 +273,7 @@ export default function App() {
   const initialDayIndex = DAYS.findIndex((item) => item.toLowerCase() === initialSlug);
   const [dayIndex, setDayIndex] = useState(initialDayIndex >= 0 ? initialDayIndex : todayIndex);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [page, setPage] = useState(initialLocation ? 'location' : ['about', 'contact'].includes(initialSlug) ? initialSlug : 'days');
+  const [page, setPage] = useState(initialLocation ? 'location' : ['about', 'contact', 'outside-the-bubble'].includes(initialSlug) ? initialSlug : 'days');
   const [locationSlug, setLocationSlug] = useState(initialLocation?.slug || null);
   const [deals, setDeals] = useState(BUNDLED_DEALS);
   const [locations, setLocations] = useState([...new Set(BUNDLED_DEALS.map((item) => item.location))].sort());
@@ -311,7 +318,7 @@ export default function App() {
       const index = DAYS.findIndex((item) => item.toLowerCase() === slug);
       if (index >= 0) { setDayIndex(index); setPage('days'); }
       else if (pathLocation) { setLocationSlug(pathLocation.slug); setPage('location'); }
-      else if (['about', 'contact'].includes(slug)) setPage(slug);
+      else if (['about', 'contact', 'outside-the-bubble'].includes(slug)) setPage(slug);
       else { setDayIndex(todayIndex); setPage('days'); }
     };
     window.addEventListener('popstate', handleHistory);
@@ -344,10 +351,10 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const showAbout = () => {
-    setPage('about');
+  const showInfo = (slug) => {
+    setPage(slug);
     setMenuOpen(false);
-    navigate('about');
+    navigate(slug);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -377,12 +384,14 @@ export default function App() {
 
   useEffect(() => {
     const selectedLocation = locationDetails.find((item) => item.slug === locationSlug);
-    const pageName = page === 'about' ? 'About' : page === 'contact' ? 'Contact' : selectedLocation?.name || 'Location';
+    const pageName = page === 'outside-the-bubble' ? 'Outside the Bubble' : page === 'about' ? 'About' : page === 'contact' ? 'Contact' : selectedLocation?.name || 'Location';
     const pageTitle = page === 'days'
       ? `${day} Activities & Events | The Bubble and Beyond`
       : `${pageName} | The Bubble and Beyond`;
     const description = page === 'days'
       ? `Find ${day} activities, live music, markets, and food specials in The Villages, Florida.`
+      : page === 'outside-the-bubble'
+        ? 'Explore Florida day trips, springs, restaurants and live entertainment in a searchable list and map.'
       : page === 'about'
         ? 'About The Bubble and Beyond, a guide to weekly activities, live music, markets, and food specials in The Villages, Florida.'
         : page === 'contact'
@@ -425,7 +434,7 @@ export default function App() {
         {!compact ? <View style={styles.headerBadge}><Text style={styles.headerBadgeText}>THE VILLAGES, FL</Text></View> : null}
       </View>
 
-      <Text style={styles.preview}>The Villages &amp; beyond · Check dates for monthly and alternating events.</Text>
+      {page === 'days' && <Text style={styles.preview}>The Villages &amp; beyond · Check dates for monthly and alternating events.</Text>}
       {page === 'days' ? <ScrollView
         key={day}
         dataSet={{ fadePage: 'true' }}
@@ -483,7 +492,11 @@ export default function App() {
             </Pressable>
           </View>
         </View>
-      </ScrollView> : <ScrollView key="about" dataSet={{ fadePage: 'true' }} style={styles.scroll} contentContainerStyle={[styles.contactContent, compact && styles.compactContactContent]}>
+      </ScrollView> : page === 'outside-the-bubble' ? (
+        <React.Suspense fallback={<Text style={styles.preview}>Loading Florida destinations…</Text>}>
+          <Outside />
+        </React.Suspense>
+      ) : <ScrollView key="about" dataSet={{ fadePage: 'true' }} style={styles.scroll} contentContainerStyle={[styles.contactContent, compact && styles.compactContactContent]}>
         <View style={styles.contactHero}>
           <Text style={styles.contactKicker}>THE VILLAGES, FLORIDA</Text>
           <Text accessibilityRole="header" aria-level="1" style={[styles.contactTitle, compact && styles.compactContactTitle]}>ABOUT</Text>
@@ -536,7 +549,7 @@ export default function App() {
           </View>
         </View>
       ) : null}
-      <SideMenu open={menuOpen} onClose={() => setMenuOpen(false)} activeDay={page === 'days' ? day : null} onSelect={goTo} onContact={showContact} contactActive={page === 'contact'} onAbout={showAbout} aboutActive={page === 'about'} onLocation={showLocation} locationActive={page === 'location' ? locationSlug : null} locations={locationDetails} />
+      <SideMenu open={menuOpen} onClose={() => setMenuOpen(false)} activeDay={page === 'days' ? day : null} onSelect={goTo} onContact={showContact} contactActive={page === 'contact'} onOutside={() => showInfo('outside-the-bubble')} outsideActive={page === 'outside-the-bubble'} onAbout={() => showInfo('about')} aboutActive={page === 'about'} onLocation={showLocation} locationActive={page === 'location' ? locationSlug : null} locations={locationDetails} />
     </View>
   );
 }
